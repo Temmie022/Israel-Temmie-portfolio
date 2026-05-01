@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Israel Temmie — Writer & Journalist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e0d0b;
+      --paper: #f5f0e8;
+      --cream: #ede7d6;
+      --rust: #b5411a;
+      --warm-gray: #7a7367;
+      --light-line: #d8cfc0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--light-line);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--rust); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 8rem 3rem 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--light-line);
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.35s;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--warm-gray);
+      max-width: 420px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1.5rem;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.65s;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.2rem;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--rust);
+    }
+
+    .btn-secondary {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--warm-gray);
+      border-bottom: 1px solid var(--light-line);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .hero-right {
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        var(--light-line) 39px,
+        var(--light-line) 40px
+      );
+      opacity: 0.4;
+    }
+
+    .hero-pull-quote {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.8s;
+    }
+
+    .pull-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      line-height: 0.6;
+      color: var(--rust);
+      opacity: 0.18;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .pull-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--ink);
+      max-width: 420px;
+    }
+
+    .pull-source {
+      margin-top: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rust);
+      white-space: nowrap;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--light-line);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 7rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-sidebar {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .about-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 2rem;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--light-line);
+      color: var(--warm-gray);
+    }
+
+    .about-body p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #3a3730;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-body p:first-child::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      float: left;
+      line-height: 0.8;
+      margin: 0.1em 0.12em 0 0;
+      color: var(--rust);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--light-line);
+      margin-top: 3rem;
+      border: 1px solid var(--light-line);
+    }
+
+    .stat {
+      background: var(--paper);
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--rust);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    /* ─── CLIPS / WORK ─── */
+    #work {
+      background: var(--ink);
+      padding: 7rem 3rem;
+    }
+
+    #work .section-rule {
+      background: #3a3730;
+    }
+
+    #work .section-label {
+      color: #b5411a;
+    }
+
+    .clips-intro {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--paper);
+      max-width: 700px;
+      line-height: 1.25;
+      margin-bottom: 4rem;
+    }
+
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px;
+      background: #2a2720;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .clip-card {
+      background: #161410;
+      padding: 2.5rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: background 0.25s;
+      border-bottom: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clip-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--rust);
+      transition: width 0.35s ease;
+    }
+
+    .clip-card:hover { background: #1d1b17; }
+    .clip-card:hover::after { width: 100%; }
+
+    .clip-pub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .clip-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--paper);
+    }
+
+    .clip-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #8a8070;
+      flex: 1;
+    }
+
+    .clip-arrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .clip-arrow::after {
+      content: '→';
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .clip-card:hover .clip-arrow::after {
+      transform: translateX(4px);
+    }
+
+    /* ─── BEATS / SPECIALTIES ─── */
+    #beats {
+      padding: 7rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .beats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2px;
+      background: var(--light-line);
+    }
+
+    .beat-card {
+      background: var(--paper);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+
+    .beat-card:hover {
+      background: var(--cream);
+    }
+
+    .beat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--light-line);
+      line-height: 1;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+    }
+
+    .beat-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .beat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+    }
+
+    .beat-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--warm-gray);
+    }
+
+    /* ─── TESTIMONIAL ─── */
+    #testimonial {
+      background: var(--cream);
+      padding: 7rem 3rem;
+      text-align: center;
+      border-top: 1px solid var(--light-line);
+      border-bottom: 1px solid var(--light-line);
+    }
+
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      font-style: italic;
+      line-height: 1.5;
+      max-width: 750px;
+      margin: 0 auto 2rem;
+      color: var(--ink);
+    }
+
+    .testimonial-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      padding: 8rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .contact-sub {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--warm-gray);
+      max-width: 500px;
+      margin: 0 auto 3rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--light-line);
+      padding: 0.9rem 1.8rem;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .contact-link:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .contact-link.primary {
+      background: var(--rust);
+      color: var(--paper);
+      border-color: var(--rust);
+    }
+
+    .contact-link.primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--light-line);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--warm-gray);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament {
+      text-align: center;
+      padding: 2rem 0;
+      font-family: 'Playfair Display', serif;
+      color: var(--rust);
+      opacity: 0.3;
+      letter-spacing: 0.5em;
+      font-size: 0.8rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 40vh; }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .about-sidebar { position: static; }
+
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      #about, #beats, #contact { padding: 4rem 1.5rem; }
+      #work { padding: 4rem 1.5rem; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Israel Temmie</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#beats">Beats</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Freelance Writer &amp; Journalist</p>
+      <h1 class="hero-name">Israel<br /><em>Temmie</em></h1>
+      <p class="hero-desc">
+        Words in service of the underreported. Culture, conflict, community — 
+        and the human stories that outlast the headlines.
+      </p>
+      <div class="hero-cta">
+        <a href="https://bsky.app/profile/liltemmie.bsky.social" target="_blank" rel="noopener" class="btn-primary">Contact Me</a>
+        <a href="mailto:temmiextreme@gmail.com" class="btn-secondary">Hire Me</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pull-quote">
+        <span class="pull-mark">"</span>
+        <p class="pull-text">Storytelling that amplifies underrepresented voices and locally-driven solutions.</p>
+        <p class="pull-source">— Peace Direct / PeaceInsight</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-sidebar reveal">
+      <h2 class="about-heading">The<br /><em>Writer</em></h2>
+      <div class="about-tags">
+        <span class="tag">Journalism</span>
+        <span class="tag">Culture Criticism</span>
+        <span class="tag">Politics &amp; Tech</span>
+        <span class="tag">SEO Writing</span>
+        <span class="tag">Travel &amp; Nature</span>
+        <span class="tag">Social Issues</span>
+        <span class="tag">AP Style</span>
+        <span class="tag">Personal Essays</span>
+      </div>
+    </div>
+    <div class="about-body reveal">
+      <div class="section-header">
+        <span class="section-label">About</span>
+        <div class="section-rule"></div>
+      </div>
+      <p>
+        Israel Temmie is a freelance writer and journalist whose work moves freely across genres and geographies — from grassroots peacebuilding in rural Haiti to the identity politics of Black horror cinema; from the silence of the Mojave desert to the fractured streets of post-Katrina New Orleans.
+      </p>
+      <p>
+        With over four years of experience, Israel has built a reputation for research-driven storytelling that doesn't flatten complexity. His work has appeared in <em>Time Out Chicago</em>, <em>Matador Network</em>, <em>PeaceInsight</em>, <em>Liberal Currents</em>, <em>Heat Death</em>, <em>Horror Press</em>, and <em>Scottish BPOC Writers Network</em>, among others.
+      </p>
+      <p>
+        Whether writing SEO-optimized content for brands, cultural criticism for genre publications, or long-form journalism on displacement and community, Israel brings the same commitment: make the writing matter.
+      </p>
+
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number">4+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">6+</span>
+          <span class="stat-label">Publications</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Stories to Tell</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <!-- WORK / CLIPS -->
+  <section id="work">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="section-header reveal">
+        <span class="section-label">Selected Work</span>
+        <div class="section-rule"></div>
+      </div>
+      <p class="clips-intro reveal">Published clips across journalism, culture, and long-form storytelling.</p>
+
+      <div class="clips-grid">
+
+        <a class="clip-card reveal" href="https://www.peaceinsight.org/en/articles/healing-in-the-hills-how-grassroots-mediators-are-reweaving-trust-in-rural-haiti/" target="_blank" rel="noopener">
+          <span class="clip-pub">PeaceInsight / Peace Direct</span>
+          <h3 class="clip-title">Healing in the Hills: How Grassroots Mediators Are Reweaving Trust in Rural Haiti</h3>
+          <p class="clip-desc">In the misty hills of southern Haiti, local mediators work to rebuild trust amid political instability and gang violence — a story of quiet peacebuilding where institutions have failed.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://horrorpress.com/editorials/12992/the-final-girl-was-never-me-rewriting-survival-in-black-horror/" target="_blank" rel="noopener">
+          <span class="clip-pub">Horror Press</span>
+          <h3 class="clip-title">The Final Girl Was Never Me: Rewriting Survival in Black Horror</h3>
+          <p class="clip-desc">An essay interrogating the genre conventions that rendered Black characters disposable — and how a new wave of Black horror filmmakers and writers have reclaimed and rebuilt the formula.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://heat-death.ghost.io/when-the-desert-blooms/" target="_blank" rel="noopener">
+          <span class="clip-pub">Heat Death Newsletter</span>
+          <h3 class="clip-title">When the Desert Blooms</h3>
+          <p class="clip-desc">A lyrical, deeply researched investigation into humanity's long obsession with controlling rainfall — from 19th-century rainmakers to modern cloud-seeding programs in the American West.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://www.timeout.com/chicago/news/chicagos-supper-club-revival-is-turning-dinner-into-a-whole-night-out-030426" target="_blank" rel="noopener">
+          <span class="clip-pub">Time Out Chicago</span>
+          <h3 class="clip-title">Chicago's Supper Club Revival Is Turning Dinner into a Whole Night Out</h3>
+          <p class="clip-desc">A reported feature on how Chicago restaurants are leading a revival of the supper club — blending dining, entertainment, and atmosphere into an immersive evening experience.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://www.timeout.com/chicago/news/chicagos-cafes-are-slowing-down-and-getting-more-intentionaland-people-are-staying-longer-042426" target="_blank" rel="noopener">
+          <span class="clip-pub">Time Out Chicago</span>
+          <h3 class="clip-title">Chicago's Cafés Are Slowing Down and Getting More Intentional</h3>
+          <p class="clip-desc">How a new wave of Chicago coffee shops is making a deliberate shift toward third-space culture — and why people are choosing to stay longer.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://www.liberalcurrents.com/governing-by-algorithm-what-smart-cities-are-teaching-us-about-power-in-liberal-democracies/" target="_blank" rel="noopener">
+          <span class="clip-pub">Liberal Currents</span>
+          <h3 class="clip-title">Governing by Algorithm: What Smart Cities Are Teaching Us About Power in Liberal Democracies</h3>
+          <p class="clip-desc">An analysis of how algorithmic governance in smart cities is reshaping the tension between democratic responsiveness and technocratic executive power.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://crushingcolonialism.org/when-the-land-remembers-indigenous-ecologies-against-extractive-futures/" target="_blank" rel="noopener">
+          <span class="clip-pub">Crushing Colonialism</span>
+          <h3 class="clip-title">When the Land Remembers: Indigenous Ecologies Against Extractive Futures</h3>
+          <p class="clip-desc">An essay on Indigenous ecological knowledge as both resistance and alternative to extractive economies — and what it means to let the land speak on its own terms.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://matadornetwork.com/read/estadio-monterrey-guide/" target="_blank" rel="noopener">
+          <span class="clip-pub">Matador Network</span>
+          <h3 class="clip-title">An Insider Guide to Estadio Monterrey and the City's World Cup Fever</h3>
+          <p class="clip-desc">A travel guide diving into the culture, passion, and atmosphere surrounding Estadio Monterrey — and the electric World Cup energy coursing through the city.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://scottishbpocwritersnetwork.org/cooking-with-ghosts-lessons-from-my-grandmothers-kitchen/" target="_blank" rel="noopener">
+          <span class="clip-pub">Scottish BPOC Writers Network</span>
+          <h3 class="clip-title">Cooking With Ghosts: Lessons From My Grandmother's Kitchen</h3>
+          <p class="clip-desc">A personal essay on memory, inheritance, and identity — exploring what is passed down and what is lost in the rituals of a grandmother's kitchen.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+        <a class="clip-card reveal" href="https://resonate.travel/author/israel/" target="_blank" rel="noopener">
+          <span class="clip-pub">Resonate Travel</span>
+          <h3 class="clip-title">San Alejo's Market, Medellín: Living Tapestry of Time</h3>
+          <p class="clip-desc">A travel essay immersing readers in the rhythms, colors, and stories of one of Medellín's most vibrant street markets — where history and daily life collide.</p>
+          <span class="clip-arrow">Read Article</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BEATS -->
+  <section id="beats">
+    <div class="section-header reveal">
+      <span class="section-label">What I Cover</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="beats-grid">
+      <div class="beat-card reveal">
+        <span class="beat-num">01</span>
+        <div class="beat-icon">✊</div>
+        <h3 class="beat-name">Social Issues &amp; Justice</h3>
+        <p class="beat-desc">Reporting on grassroots movements, displacement, community resilience, and the systems that shape how people live — with attention to underreported voices.</p>
+      </div>
+      <div class="beat-card reveal">
+        <span class="beat-num">02</span>
+        <div class="beat-icon">🎬</div>
+        <h3 class="beat-name">Culture &amp; Politics</h3>
+        <p class="beat-desc">Essays and analysis tracing the intersections of identity, power, technology, and media — from horror criticism to algorithmic governance and Indigenous futures.</p>
+      </div>
+      <div class="beat-card reveal">
+        <span class="beat-num">03</span>
+        <div class="beat-icon">🌿</div>
+        <h3 class="beat-name">Travel &amp; Nature Writing</h3>
+        <p class="beat-desc">Immersive narratives from lesser-known places, blending environmental insight with personal observation to inspire readers while honoring the planet.</p>
+      </div>
+      <div class="beat-card reveal">
+        <span class="beat-num">04</span>
+        <div class="beat-icon">💻</div>
+        <h3 class="beat-name">SEO &amp; Technical Content</h3>
+        <p class="beat-desc">Research-driven, search-optimized content for brands and publications — technology, lifestyle, and beyond — built to engage readers and deliver measurable results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section id="testimonial">
+    <p class="testimonial-quote reveal">
+      "Professional, reliable, and creative — Kolawole's work speaks for itself."
+    </p>
+    <p class="testimonial-attr reveal">— Freelance Client</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="contact-heading reveal">Let's<br /><em>Work.</em></h2>
+    <p class="contact-sub reveal">
+      Available for assignments, commissions, long-form projects, and content partnerships. 
+      Open to new pitches and collaborations across all beats.
+    </p>
+    <div class="contact-links reveal">
+      <a class="contact-link primary" href="mailto:temmiextreme@gmail.com">✉ Email Me</a>
+      <a class="contact-link" href="https://mymainportfolio.carrd.co/" target="_blank" rel="noopener">🔗 Full Portfolio</a>
+      <a class="contact-link" href="https://bsky.app/profile/liltemmie.bsky.social" target="_blank" rel="noopener">☁ Bluesky</a>
+      <a class="contact-link" href="https://discord.com/users/temmie22" target="_blank" rel="noopener">Discord: @temmie22</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Israel Temmie — Writer &amp; Journalist</span>
+    <span class="footer-copy">© 2026. All rights reserved.</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
